@@ -1,0 +1,19 @@
+name: health
+on:
+  schedule: [{cron: "*/30 * * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: pool}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/health.py
+      - run: |
+          git config user.name pool-bot
+          git config user.email bot@users.noreply.github.com
+          git add pool.json
+          git diff --cached --quiet || git commit -m "health $(date -u +%FT%TZ)"
+          git push
