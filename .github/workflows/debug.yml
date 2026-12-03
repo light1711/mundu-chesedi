@@ -1,0 +1,22 @@
+name: debug
+on: {workflow_dispatch:}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: files present
+        run: ls -la . scripts && head -c 200 pool.json; echo
+      - name: leakix reachability
+        run: |
+          for p in 0 1; do
+            curl -sS -m 30 -o lx.html -w "page $p: HTTP %{http_code}, %{size_download} bytes\n" \
+              -A 'Mozilla/5.0 (X11; Linux x86_64) Chrome/131.0' \
+              "https://leakix.net/search?scope=leak&q=%2Bplugin%3AOllamaPlugin&page=$p"
+            echo "matches: $(grep -c 'leakix.net/domain/' lx.html || true)"
+          done
+      - name: known-live hosts
+        run: |
+          for h in https://ollama.test.smartkm.simvapps.com https://ollama.adyy.one; do
+            curl -sS -m 10 -o /dev/null -w "$h -> %{http_code}\n" "$h/api/tags"
+          done
