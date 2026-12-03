@@ -1,10 +1,10 @@
 {
  "https://ollama.test.smartkm.simvapps.com": {
   "first_seen": 0,
-  "streak": 2,
+  "streak": 3,
   "fails": 0,
-  "last_ok": 1796293808.7274263,
-  "ttfb": 1,
+  "last_ok": 1796296695.2566752,
+  "ttfb": 0.557409,
   "models": [
    {
     "name": "gemma4:31b",
@@ -80,15 +80,15 @@
     ]
    }
   ],
-  "score_batch": 128.96,
-  "score_chat": 49.0
+  "score_batch": 132.4,
+  "score_chat": 55.54
  },
  "https://ollama.adyy.one": {
   "first_seen": 0,
-  "streak": 2,
+  "streak": 3,
   "fails": 0,
-  "last_ok": 1796293808.7274263,
-  "ttfb": 1,
+  "last_ok": 1796296695.2566752,
+  "ttfb": 0.746494,
   "models": [
    {
     "name": "glm-5.3:cloud",
@@ -108,9 +108,9 @@
     }
    },
    {
-    "name": "kv9:latest",
-    "model": "kv9:latest",
-    "modified_at": "2026-11-28T16:07:27.010762913+01:00",
+    "name": "kva:latest",
+    "model": "kva:latest",
+    "modified_at": "2026-11-28T16:07:27.456760178+01:00",
     "size": 270898672,
     "digest": "439581071647301ffde6d6b766865f889445b841842280198f4162b1729675ff",
     "details": {
@@ -125,9 +125,9 @@
     }
    },
    {
-    "name": "kva:latest",
-    "model": "kva:latest",
-    "modified_at": "2026-11-28T16:07:27.456760178+01:00",
+    "name": "kv9:latest",
+    "model": "kv9:latest",
+    "modified_at": "2026-11-28T16:07:27.010762913+01:00",
     "size": 270898672,
     "digest": "439581071647301ffde6d6b766865f889445b841842280198f4162b1729675ff",
     "details": {
@@ -377,23 +377,6 @@
     }
    },
    {
-    "name": "minimax-m3:cloud",
-    "model": "minimax-m3:cloud",
-    "remote_model": "minimax-m3",
-    "remote_host": "https://ollama.com",
-    "modified_at": "2026-11-04T13:27:19.256378177+01:00",
-    "size": 301,
-    "digest": "6f927c9f5b085dba16863af475db4a6b34497be28b074b59d8906f91b38582db",
-    "details": {
-     "parent_model": "",
-     "format": "",
-     "family": "",
-     "families": null,
-     "parameter_size": "0",
-     "quantization_level": ""
-    }
-   },
-   {
     "name": "deepseek-v4-pro:cloud",
     "model": "deepseek-v4-pro:cloud",
     "remote_model": "deepseek-v4-pro:0813",
@@ -408,6 +391,23 @@
      "families": null,
      "parameter_size": "1.65T",
      "quantization_level": "FP8"
+    }
+   },
+   {
+    "name": "minimax-m3:cloud",
+    "model": "minimax-m3:cloud",
+    "remote_model": "minimax-m3",
+    "remote_host": "https://ollama.com",
+    "modified_at": "2026-11-04T13:27:19.256378177+01:00",
+    "size": 301,
+    "digest": "6f927c9f5b085dba16863af475db4a6b34497be28b074b59d8906f91b38582db",
+    "details": {
+     "parent_model": "",
+     "format": "",
+     "family": "",
+     "families": null,
+     "parameter_size": "0",
+     "quantization_level": ""
     }
    },
    {
@@ -975,7 +975,7 @@
     }
    }
   ],
-  "score_batch": 366.38,
-  "score_chat": 341.0
+  "score_batch": 369.63,
+  "score_chat": 346.03
  }
 }
