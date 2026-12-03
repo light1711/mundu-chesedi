@@ -11,7 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y jq
-      - run: bash scripts/harvest.sh
+      - env:
+          LEAKIX_KEY: ${{ secrets.LEAKIX_KEY }}
+          SHODAN_KEY: ${{ secrets.SHODAN_KEY }}
+        run: bash scripts/harvest.sh
       - run: python3 scripts/score.py
       - run: |
           n=$(jq 'length' pool.json)
