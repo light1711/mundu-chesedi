@@ -8,6 +8,8 @@ for line in open('tags.ndjson'):
     rec = json.loads(line)
     e = pool.setdefault(rec['host'], {"first_seen": now, "streak": 0, "fails": 0})
     e.update(models=rec['models'], last_ok=now, fails=0, streak=e.get("streak", 0) + 1)
+    if rec.get("ttfb") is not None:
+        e["ttfb"] = float(rec["ttfb"])
 
 for host, e in list(pool.items()):
     if e.get("last_ok", 0) < now - 86400 and e.get("fails", 0) >= 2:
