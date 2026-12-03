@@ -14,6 +14,10 @@ jobs:
       - run: bash scripts/harvest.sh
       - run: python3 scripts/score.py
       - run: |
+          n=$(jq 'length' pool.json)
+          echo "pool size: $n"
+          [ "$n" -gt 0 ] || { echo "::error::pool is empty"; exit 1; }
+      - run: |
           git config user.name pool-bot
           git config user.email bot@users.noreply.github.com
           git add pool.json
