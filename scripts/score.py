@@ -1,19 +1,23 @@
 import json, os, time
 
-POOL, UA = 'pool.json', 'Mozilla/5.0 (compatible; pool-harvester/1.0)'
+POOL = 'pool.json'
 pool = json.load(open(POOL)) if os.path.exists(POOL) else {}
 now = time.time()
 
-for line in open('live_new.txt'):
-    host, ttfb = line.split(); ttfb = float(ttfb)
-    e = pool.setdefault(host, {"first_seen": now, "streak": 0, "fails": 0})
-    e.update(last_ok=now, fails=0, ttfb=ttfb, streak=e.get("streak", 0) + 1)
+for line in open('tags.ndjson'):
+    rec = json.loads(line)
+    e = pool.setdefault(rec['host'], {"first_seen": now, "streak": 0, "fails": 0})
+    e.update(models=rec['models'], last_ok=now, fails=0, streak=e.get("streak", 0) + 1)
 
 for host, e in list(pool.items()):
     if e.get("last_ok", 0) < now - 86400 and e.get("fails", 0) >= 2:
         del pool[host]; continue
+    if not e.get("models"):
+        e["score_batch"] = e.get("score_batch", 1)
+        e["score_chat"] = e.get("score_chat", 1)
+        continue
     b = c = 0.0
-    for m in e.get("models", []):
+    for m in e["models"]:
         n = m.get("name", "").lower(); gb = m.get("size", 0) / 1e9
         caps = m.get("capabilities") or []
         ctx = (m.get("details") or {}).get("context_length") or 0
@@ -34,3 +38,4 @@ for host, e in list(pool.items()):
     e["score_chat"] = round(c + st * 3 - ttfb * 8, 2)
 
 json.dump(pool, open(POOL, 'w'), indent=1)
+print("pool entries:", len(pool))
