@@ -1,12 +1,13 @@
 name: debug
-on: {workflow_dispatch:}
+on:
+  workflow_dispatch:
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: files present
-        run: ls -la . scripts && head -c 200 pool.json; echo
+        run: ls -la . ; ls -la scripts || true ; head -c 200 pool.json; echo
       - name: leakix reachability
         run: |
           for p in 0 1; do
