@@ -3,28 +3,48 @@ set -uo pipefail
 UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 : > candidates.txt; : > live_new.txt; : > tags.ndjson
 
-for p in $(seq 0 6); do
-  body=$(curl -sS --retry 3 --retry-delay 2 -m 30 -A "$UA" \
-    -H 'Accept: text/html,application/xhtml+xml' \
-    -w '\n__CODE__%{http_code}' \
-    "https://leakix.net/search?scope=leak&q=%2Bplugin%3AOllamaPlugin&page=$p")
-  code=${body##*__CODE__}
-  echo "page $p -> HTTP $code, $(printf '%s' "$body" | wc -c) bytes"
-  printf '%s' "$body" | grep -oE 'leakix\.net/domain/[a-zA-Z0-9._-]+' | sed 's#.*/domain/##' >> candidates.txt
-  sleep 2
-done
+# 1. Include existing pool hosts and optional seeds.txt so their models/scores refresh
+jq -r 'keys[]' pool.json 2>/dev/null >> candidates.txt || true
+[ -f seeds.txt ] && grep -E '^[a-zA-Z0-9.:/-]+' seeds.txt >> candidates.txt || true
+
+# 2. Query LeakIX JSON API if LEAKIX_KEY secret is configured
+if [ -n "${LEAKIX_KEY:-}" ]; then
+  for p in $(seq 0 6); do
+    curl -sS --retry 2 -m 25 -A "$UA" \
+      -H "api-key: $LEAKIX_KEY" \
+      -H "Accept: application/json" \
+      "https://leakix.net/search?scope=leak&q=%2Bplugin%3AOllamaPlugin&page=$p" \
+      | jq -r '.[]? | if (.host != null and .host != "") then .host elif (.ip != null and .port != null) then "\(.ip):\(.port)" else empty end' >> candidates.txt || true
+    sleep 1
+  done
+fi
+
+# 3. Query Shodan API if SHODAN_KEY secret is configured
+if [ -n "${SHODAN_KEY:-}" ]; then
+  curl -sS --retry 2 -m 25 \
+    "https://api.shodan.io/shodan/host/search?key=$SHODAN_KEY&query=Ollama" \
+    | jq -r '.matches[]? | "\(.ip_str):\(.port)"' >> candidates.txt || true
+fi
 
 sort -u candidates.txt -o candidates.txt
 echo "candidates: $(wc -l < candidates.txt)"
-[ -s candidates.txt ] || { echo "FAIL: no candidates scraped"; exit 1; }
+[ -s candidates.txt ] || { echo "FAIL: no candidates available"; exit 1; }
 
+n=0
 while read -r h; do
-  for s in https http; do
-    r=$(curl -sS -m 10 -A "$UA" -o tags.tmp -w '%{http_code} %{time_starttransfer}' "$s://$h/api/tags" 2>/dev/null)
+  [ -z "$h" ] && continue
+  n=$((n+1)); [ "$n" -gt 400 ] && break
+  if [[ "$h" == http://* || "$h" == https://* ]]; then
+    targets="$h"
+  else
+    targets="https://$h http://$h"
+  fi
+  for url in $targets; do
+    r=$(curl -sS -m 10 -A "$UA" -o tags.tmp -w '%{http_code} %{time_starttransfer}' "$url/api/tags" 2>/dev/null || true)
     code=${r%% *}; ttfb=${r##* }
     if [ "$code" = 200 ] && jq -e '.models|length>0' tags.tmp >/dev/null 2>&1; then
-      echo "$s://$h $ttfb" >> live_new.txt
-      jq -c --arg h "$s://$h" '{host:$h, models:.models}' tags.tmp >> tags.ndjson
+      echo "$url $ttfb" >> live_new.txt
+      jq -c --arg h "$url" '{host:$h, models:.models}' tags.tmp >> tags.ndjson
       break
     fi
   done
