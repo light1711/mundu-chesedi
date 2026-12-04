@@ -1,10 +1,10 @@
 {
  "https://ollama.test.smartkm.simvapps.com": {
   "first_seen": 0,
-  "streak": 12,
+  "streak": 13,
   "fails": 0,
-  "last_ok": 1796345765.481985,
-  "ttfb": 0.6309,
+  "last_ok": 1796352103.942327,
+  "ttfb": 0.376025,
   "models": [
    {
     "name": "gemma4:31b",
@@ -80,15 +80,15 @@
     ]
    }
   ],
-  "score_batch": 150.32,
-  "score_chat": 72.95
+  "score_batch": 153.58,
+  "score_chat": 77.99
  },
  "https://ollama.adyy.one": {
   "first_seen": 0,
-  "streak": 12,
+  "streak": 13,
   "fails": 0,
-  "last_ok": 1796345766.356444,
-  "ttfb": 0.727277,
+  "last_ok": 1796352103.942327,
+  "ttfb": 0.53413,
   "models": [
    {
     "name": "glm-5.3:cloud",
@@ -975,7 +975,7 @@
     }
    }
   ],
-  "score_batch": 387.65,
-  "score_chat": 364.18
+  "score_batch": 390.84,
+  "score_chat": 368.73
  }
 }
