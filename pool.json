@@ -1,9 +1,9 @@
 {
  "https://ollama.test.smartkm.simvapps.com": {
   "first_seen": 0,
-  "streak": 33,
+  "streak": 34,
   "fails": 0,
-  "last_ok": 1796422780.0405447,
+  "last_ok": 1796426621.993857,
   "ttfb": 0.449286,
   "models": [
    {
@@ -85,9 +85,9 @@
  },
  "https://ollama.adyy.one": {
   "first_seen": 0,
-  "streak": 33,
+  "streak": 34,
   "fails": 0,
-  "last_ok": 1796422781.000504,
+  "last_ok": 1796426622.8377466,
   "ttfb": 0.64809,
   "models": [
    {
