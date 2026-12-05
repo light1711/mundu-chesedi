@@ -1,10 +1,10 @@
 {
  "https://ollama.test.smartkm.simvapps.com": {
   "first_seen": 0,
-  "streak": 42,
+  "streak": 43,
   "fails": 0,
-  "last_ok": 1796453802.757753,
-  "ttfb": 0.426016,
+  "last_ok": 1796456231.6464024,
+  "ttfb": 0.496979,
   "models": [
    {
     "name": "gemma4:31b",
@@ -80,15 +80,15 @@
     ]
    }
   ],
-  "score_batch": 153.53,
-  "score_chat": 77.59
+  "score_batch": 153.46,
+  "score_chat": 77.02
  },
  "https://ollama.adyy.one": {
   "first_seen": 0,
-  "streak": 42,
+  "streak": 43,
   "fails": 0,
-  "last_ok": 1796453803.5822315,
-  "ttfb": 0.674102,
+  "last_ok": 1796456231.6464024,
+  "ttfb": 0.738972,
   "models": [
    {
     "name": "glm-5.3:cloud",
@@ -377,23 +377,6 @@
     }
    },
    {
-    "name": "deepseek-v4-pro:cloud",
-    "model": "deepseek-v4-pro:cloud",
-    "remote_model": "deepseek-v4-pro:0813",
-    "remote_host": "https://ollama.com",
-    "modified_at": "2026-11-04T13:27:19.252378174+01:00",
-    "size": 323,
-    "digest": "47d1ad2bea02fdccfcd32868838fe2d3e7eb9d07529ae80ed0cb00e248879678",
-    "details": {
-     "parent_model": "",
-     "format": "",
-     "family": "",
-     "families": null,
-     "parameter_size": "1.65T",
-     "quantization_level": "FP8"
-    }
-   },
-   {
     "name": "minimax-m3:cloud",
     "model": "minimax-m3:cloud",
     "remote_model": "minimax-m3",
@@ -408,6 +391,23 @@
      "families": null,
      "parameter_size": "0",
      "quantization_level": ""
+    }
+   },
+   {
+    "name": "deepseek-v4-pro:cloud",
+    "model": "deepseek-v4-pro:cloud",
+    "remote_model": "deepseek-v4-pro:0813",
+    "remote_host": "https://ollama.com",
+    "modified_at": "2026-11-04T13:27:19.252378174+01:00",
+    "size": 323,
+    "digest": "47d1ad2bea02fdccfcd32868838fe2d3e7eb9d07529ae80ed0cb00e248879678",
+    "details": {
+     "parent_model": "",
+     "format": "",
+     "family": "",
+     "families": null,
+     "parameter_size": "1.65T",
+     "quantization_level": "FP8"
     }
    },
    {
@@ -975,7 +975,7 @@
     }
    }
   ],
-  "score_batch": 390.7,
-  "score_chat": 367.61
+  "score_batch": 390.64,
+  "score_chat": 367.09
  }
 }
