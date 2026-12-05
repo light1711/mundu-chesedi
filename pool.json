@@ -1,10 +1,10 @@
 {
  "https://ollama.test.smartkm.simvapps.com": {
   "first_seen": 0,
-  "streak": 35,
+  "streak": 36,
   "fails": 0,
-  "last_ok": 1796430205.4106693,
-  "ttfb": 0.449286,
+  "last_ok": 1796435350.6576023,
+  "ttfb": 0.426016,
   "models": [
    {
     "name": "gemma4:31b",
@@ -80,15 +80,15 @@
     ]
    }
   ],
-  "score_batch": 153.51,
-  "score_chat": 77.41
+  "score_batch": 153.53,
+  "score_chat": 77.59
  },
  "https://ollama.adyy.one": {
   "first_seen": 0,
-  "streak": 35,
+  "streak": 36,
   "fails": 0,
-  "last_ok": 1796430206.3244488,
-  "ttfb": 0.64809,
+  "last_ok": 1796435350.6576023,
+  "ttfb": 0.674102,
   "models": [
    {
     "name": "glm-5.3:cloud",
@@ -108,9 +108,9 @@
     }
    },
    {
-    "name": "kva:latest",
-    "model": "kva:latest",
-    "modified_at": "2026-11-28T16:07:27.456760178+01:00",
+    "name": "kv9:latest",
+    "model": "kv9:latest",
+    "modified_at": "2026-11-28T16:07:27.010762913+01:00",
     "size": 270898672,
     "digest": "439581071647301ffde6d6b766865f889445b841842280198f4162b1729675ff",
     "details": {
@@ -125,9 +125,9 @@
     }
    },
    {
-    "name": "kv9:latest",
-    "model": "kv9:latest",
-    "modified_at": "2026-11-28T16:07:27.010762913+01:00",
+    "name": "kva:latest",
+    "model": "kva:latest",
+    "modified_at": "2026-11-28T16:07:27.456760178+01:00",
     "size": 270898672,
     "digest": "439581071647301ffde6d6b766865f889445b841842280198f4162b1729675ff",
     "details": {
@@ -975,7 +975,7 @@
     }
    }
   ],
-  "score_batch": 390.73,
-  "score_chat": 367.82
+  "score_batch": 390.7,
+  "score_chat": 367.61
  }
 }
